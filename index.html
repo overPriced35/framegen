@@ -42,14 +42,14 @@ a.tab i,.btn i,.chip i{margin-right:7px}
 
 /* hero */
 .hero{position:relative;text-align:center;padding-top:.8rem}
-.hicon{display:block;margin:0 auto;width:clamp(8.5rem,24vw,12rem);aspect-ratio:1;border:6px solid var(--ink);border-radius:2rem;box-shadow:0 10px 0 var(--ink);rotate:-4deg;image-rendering:pixelated;animation:float 5s ease-in-out infinite}
+.hicon{display:block;margin:0 auto;width:clamp(8.5rem,24vw,12rem);height:auto;aspect-ratio:1;transition:transform .15s ease-out;border:6px solid var(--ink);border-radius:2rem;box-shadow:0 10px 0 var(--ink);rotate:-4deg;image-rendering:pixelated;animation:float 5s ease-in-out infinite}
 @keyframes float{50%{translate:0 -10px;rotate:-2deg}}
 .hero h1{position:relative;z-index:1;font-size:clamp(3rem,13vw,6.2rem);line-height:1;margin:1.3rem 0 .5rem;color:var(--cream);-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;text-shadow:0 .07em 0 var(--ink)}
 .hero h1 b{color:var(--gold);font-weight:700}
 .sub{position:relative;z-index:1;font-family:var(--px);font-size:clamp(1.15rem,3.2vw,1.8rem);max-width:36rem;margin:0 auto;line-height:1.25}
 .cld,.spk{position:absolute;z-index:0;pointer-events:none}
-.cld{width:clamp(70px,14vw,150px);aspect-ratio:12/5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' shape-rendering='crispEdges'%3E%3Cpath fill='%23FBF1DC' d='M8 0h8v2h4v2h2v2h2v4H0V6h2V4h4V2h2z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated;animation:cd 14s ease-in-out infinite alternate}
-@keyframes cd{to{translate:34px 0}}
+.cld{width:clamp(70px,14vw,150px);aspect-ratio:12/5;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' shape-rendering='crispEdges'%3E%3Cpath fill='%23FBF1DC' d='M8 0h8v2h4v2h2v2h2v4H0V6h2V4h4V2h2z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated;animation:cd 38s ease-in-out infinite alternate}
+@keyframes cd{to{translate:min(46vw,620px) 0}}
 .spk{width:clamp(22px,3.4vw,38px);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='9' shape-rendering='crispEdges'%3E%3Cpath fill='%23F5B731' d='M4 0h1v3H4zM4 6h1v3H4zM0 4h3v1H0zM6 4h3v1H6zM3 3h3v3H3z'/%3E%3Cpath fill='%23FBF1DC' d='M4 4h1v1H4z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated;animation:tw 2.4s steps(2) infinite}
 @keyframes tw{50%{scale:1.35}}
 
@@ -179,6 +179,25 @@ body.on-store .cartfab{display:grid}.cartfab:hover{scale:1.08}
 .linkbtn{background:none;border:0;font:inherit;font-weight:800;cursor:pointer;color:var(--ink);text-decoration:underline;opacity:.7}
 html.lock{overflow:hidden}
 
+
+.hero h1 .w{display:inline-block}
+.hero h1 span:not(.w){display:inline-block;animation:pop .7s cubic-bezier(.34,1.56,.64,1) backwards calc(var(--i)*.06s),hop 2.6s ease-in-out calc(1.2s + var(--i)*.1s) infinite}
+@keyframes pop{from{opacity:0;translate:0 .6em;scale:.4;rotate:-12deg}}
+@keyframes hop{0%,55%,100%{translate:0 0}25%{translate:0 -.14em}}
+.petals{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-24px;background:#f4a6c8;box-shadow:inset -2px -2px 0 #dc6fa0;animation:fall linear infinite}
+@keyframes fall{from{transform:translate(0,-8vh) rotate(0)}to{transform:translate(var(--dx),112vh) rotate(var(--rot))}}
+.ticker{position:relative;z-index:1;width:112vw;margin:3.4rem 0 0 calc(50% - 56vw);rotate:-1.6deg;background:var(--ink);border-block:4px solid var(--cream);overflow:hidden;padding:.55rem 0;box-shadow:0 6px 0 rgba(0,0,0,.25)}
+.tk{display:flex;align-items:center;width:max-content;animation:tick 34s linear infinite}
+.tk span{font-family:var(--px);font-size:1.3rem;color:var(--gold);white-space:nowrap;text-transform:uppercase;letter-spacing:.05em}
+.tk i{display:block;width:.7rem;height:.7rem;margin:0 1.6rem;background:var(--cream);rotate:45deg;flex:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ip .copy{animation:nudge 3.2s ease-in-out infinite}
+@keyframes nudge{0%,86%,100%{rotate:0;scale:1}90%{rotate:-5deg;scale:1.08}94%{rotate:5deg;scale:1.08}}
+.badge{animation:bob 3.2s ease-in-out infinite}
+.tile:nth-child(2) .badge{animation-delay:-.5s}.tile:nth-child(3) .badge{animation-delay:-1s}.tile:nth-child(4) .badge{animation-delay:-1.5s}.tile:nth-child(5) .badge{animation-delay:-2s}.tile:nth-child(6) .badge{animation-delay:-2.5s}
+@keyframes bob{0%,100%{rotate:-5deg}50%{rotate:5deg;translate:0 -5px}}
+.tile:hover .badge{animation-duration:.8s}
 /* loader, footer, misc */
 .loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--navy);transition:opacity .5s,visibility .5s}
 .loader.hide{opacity:0;visibility:hidden}
@@ -187,17 +206,18 @@ html.lock{overflow:hidden}
 .loader .lb{border-color:var(--cream);background:#26305a;box-shadow:6px 6px 0 #000}
 footer{margin-top:5.5rem;text-align:center;padding:2.2rem 18px;font-size:.9rem}
 body.is-home footer{margin-top:0}body.is-home footer::before{display:none}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv{opacity:0;transform:translateY(46px) scale(.94);transition:opacity .5s var(--ease),transform .75s cubic-bezier(.34,1.56,.64,1)}
 .rv.in{opacity:1;transform:none}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--gold);color:var(--ink);font-family:var(--px);border:4px solid var(--ink);border-radius:16px;padding:8px 20px;opacity:0;pointer-events:none;transition:.35s var(--ease);z-index:50}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.lb i{width:100%}.rv{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.petals{display:none}*{animation:none!important;transition:none!important}.lb i{width:100%}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <div class="loader" id="loader"><div><img src="icon.webp" alt="FrameGen"><div class="lb"><i></i></div></div></div>
 <noscript><style>#loader{display:none}.rv{opacity:1;transform:none}</style></noscript>
 <div class="bg" aria-hidden="true"></div>
+<div class="petals" id="petals" aria-hidden="true"></div>
 
 <header><nav>
   <a class="brand" href="#home"><img src="icon-sm.webp" alt="" width="36" height="36"><span>Frame<b>Gen</b></span></a>
@@ -210,14 +230,15 @@ body.is-home footer{margin-top:0}body.is-home footer::before{display:none}
 <main>
 <section class="page" id="home">
   <div class="wrap hero">
-    <i class="cld" style="left:-2%;top:3%"></i><i class="cld" style="right:-3%;top:40%;scale:.7;animation-delay:-6s"></i>
+    <i class="cld" style="left:-2%;top:3%"></i><i class="cld" style="right:-3%;top:40%;scale:.7;animation-delay:-12s;animation-direction:alternate-reverse"></i>
     <i class="spk" style="left:16%;top:6%"></i><i class="spk" style="right:17%;top:10%;animation-delay:.8s"></i><i class="spk" style="left:24%;top:46%;animation-delay:1.4s"></i><i class="spk" style="right:25%;top:50%;animation-delay:.4s"></i>
-    <img class="hicon" src="icon.webp" alt="FrameGen" width="192" height="192">
-    <h1>Frame<b>Gen</b></h1>
+    <img class="hicon" src="icon.webp" alt="FrameGen">
+    <h1 aria-label="FrameGen"><span class="w" aria-hidden="true"><span style="--i:0">F</span><span style="--i:1">r</span><span style="--i:2">a</span><span style="--i:3">m</span><span style="--i:4">e</span><b><span style="--i:5">G</span><span style="--i:6">e</span><span style="--i:7">n</span></b></span></h1>
     <p class="sub">Build gens. Raid islands. Climb the leaderboards.</p>
     <div class="ipw"><button class="ip" id="ipBtn" aria-label="Copy server IP"><img src="icon-sm.webp" alt=""><span class="txt"><small>Server IP</small><b id="ipText"></b></span><span class="copy" id="ipLabel"><i class="fa-regular fa-copy"></i>Copy</span></button></div>
     <div class="cta"><a class="btn" href="#store"><i class="fa-solid fa-cart-shopping"></i>Visit the store</a><a class="btn blurple" data-link="discord" href="#" target="_blank" rel="noopener"><i class="fa-brands fa-discord"></i>Join our Discord</a></div>
     <div class="status" id="status"></div>
+    <div class="ticker" aria-hidden="true"><div class="tk"><span>Build gens</span><i></i><span>Raid islands</span><i></i><span>Level up jobs</span><i></i><span>Open crates</span><i></i><span>Collect pets</span><i></i><span>Climb the leaderboards</span><i></i><span>Build gens</span><i></i><span>Raid islands</span><i></i><span>Level up jobs</span><i></i><span>Open crates</span><i></i><span>Collect pets</span><i></i><span>Climb the leaderboards</span><i></i><span>Build gens</span><i></i><span>Raid islands</span><i></i><span>Level up jobs</span><i></i><span>Open crates</span><i></i><span>Collect pets</span><i></i><span>Climb the leaderboards</span><i></i><span>Build gens</span><i></i><span>Raid islands</span><i></i><span>Level up jobs</span><i></i><span>Open crates</span><i></i><span>Collect pets</span><i></i><span>Climb the leaderboards</span><i></i></div></div>
   </div>
   <div class="band"><div class="wrap">
     <h2 class="sec">What you do</h2>
@@ -259,12 +280,19 @@ const CONFIG={
   showStatus:true
 };
 const STAFF=[ // name, role label, style class, icon, blurb
-  ["MisterCroissant","Owner · Main Developer","","crown","Founder and owner of FrameGen."],
-  ["Emergenci_","Admin · Developer","adm","code","Admin and developer of the server."],
-  ["XxKingAllyxX","Admin","adm","shield-halved","Keeps the server running smoothly."],
-  ["ElenoraWhite","Moderator","mod","gavel","Keeps chat and gameplay fair."],
+  ["MisterCroissant","Owner · Lead Developer","","crown","Founder and owner of FrameGen. Leads development."],
+  ["Emergenci_","Owner · Backend Developer","","crown","Owner of FrameGen. Builds the backend."],
+  ["XxKingAllyXx","Manager · Building Manager","adm","helmet-safety","Leads the building team."],
+  ["Mexican_Itachi","Manager · Staff Manager","adm","user-tie","Leads the staff team."],
   ["D0moh","Moderator","mod","gavel","Keeps chat and gameplay fair."],
+  ["M00Nizer","Moderator","mod","gavel","Keeps chat and gameplay fair."],
   ["qvFoxy","Helper","help","life-ring","Here to help new players."],
+  ["huba129","Helper","help","life-ring","Here to help new players."],
+  ["DeadGearx","Helper","help","life-ring","Here to help new players."],
+  ["BenjaIsMyDad","Helper","help","life-ring","Here to help new players."],
+  ["ricoism","Helper","help","life-ring","Here to help new players."],
+  ["Lynqxzz_","Helper","help","life-ring","Here to help new players."],
+  ["nextclown_pierce","Helper","help","life-ring","Here to help new players."],
   ["Quintessent","Helper","help","life-ring","Here to help new players."],
   [null,"Moderator"],[null,"Helper"]
 ];
@@ -284,8 +312,10 @@ let tt;function toast(m,ms){const e=$("#toast");e.textContent=m;e.classList.add(
 function closeCart(){$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true");document.documentElement.classList.remove("lock")}
 function openCart(){$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false");document.documentElement.classList.add("lock")}
 const pages=["home","store","about"];
+const STORE_HOST=/^store\./i.test(location.hostname),MAIN_URL="https://framegen.fun";
+if(STORE_HOST)$$('a[href="#home"]').forEach(a=>a.href=MAIN_URL);
 function route(){
-  const p=pages.includes(location.hash.slice(1))?location.hash.slice(1):"home";
+  const p=pages.includes(location.hash.slice(1))?location.hash.slice(1):(STORE_HOST?"store":"home");
   $$(".page").forEach(e=>e.classList.toggle("on",e.id===p));
   $$("a.tab[data-page]").forEach(a=>a.classList.toggle("on",a.dataset.page===p));
   document.body.classList.toggle("on-store",p==="store"&&!!CONFIG.tebexToken);document.body.classList.toggle("is-home",p==="home");closeCart();scrollTo({top:0});requestAnimationFrame(reveal);
@@ -461,6 +491,21 @@ async function store(){
   }catch(e){live()}
 }
 store();
+
+/* petals + icon tilt */
+(function(){
+  const box=document.getElementById("petals"),n=matchMedia("(max-width:640px)").matches?10:18;
+  for(let i=0;i<n;i++){
+    const e=document.createElement("i"),z=7+Math.round(Math.random()*3)*2;
+    e.style.cssText="left:"+(Math.random()*100).toFixed(1)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(11+Math.random()*12).toFixed(1)+"s;animation-delay:-"+(Math.random()*20).toFixed(1)+"s;--dx:"+((Math.random()-.5)*240).toFixed(0)+"px;--rot:"+(Math.random()<.5?-1:1)*(180+Math.random()*360).toFixed(0)+"deg"+(i%3?"":";background:#fbe3ee");
+    box.appendChild(e);
+  }
+  const ic=document.querySelector(".hicon");
+  if(ic&&matchMedia("(pointer:fine)").matches)addEventListener("pointermove",ev=>{
+    const x=ev.clientX/innerWidth-.5,y=ev.clientY/innerHeight-.5;
+    ic.style.transform="perspective(700px) rotateY("+(x*22).toFixed(1)+"deg) rotateX("+(-y*22).toFixed(1)+"deg)";
+  },{passive:true});
+})();
 </script>
 </body>
 </html>
