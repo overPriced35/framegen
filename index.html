@@ -204,7 +204,7 @@ html.lock{overflow:hidden}
 .loader>div{display:flex;flex-direction:column;align-items:center}
 .loader img{width:min(9rem,40vw);border:6px solid var(--cream);border-radius:2rem;image-rendering:pixelated;margin-bottom:30px;animation:float 1.6s ease-in-out infinite}
 .loader .lb{border-color:var(--cream);background:#26305a;box-shadow:6px 6px 0 #000}
-footer{margin-top:5.5rem;text-align:center;padding:2.2rem 18px;font-size:.9rem}
+.socials{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:1.1rem}.socials a{width:3rem;height:3rem;border-radius:14px;display:grid;place-items:center;background:var(--cream);color:var(--ink);border:3px solid var(--cream);font-size:1.35rem;box-shadow:0 4px 0 rgba(0,0,0,.35);transition:translate .2s var(--ease),background .2s,color .2s}.socials a:hover{translate:0 -4px;background:var(--gold)}.socials a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}footer{margin-top:5.5rem;text-align:center;padding:2.2rem 18px;font-size:.9rem}
 body.is-home footer{margin-top:0}body.is-home footer::before{display:none}
 .rv{opacity:0;transform:translateY(46px) scale(.94);transition:opacity .5s var(--ease),transform .75s cubic-bezier(.34,1.56,.64,1)}
 .rv.in{opacity:1;transform:none}
@@ -264,7 +264,7 @@ body.is-home footer{margin-top:0}body.is-home footer::before{display:none}
 </div></section>
 </main>
 
-<footer>© <span id="yr"></span> FrameGen · play.framegen.fun · Not affiliated with Mojang or Microsoft</footer>
+<footer><div class="socials"><a href="https://www.instagram.com/framegenmc" target="_blank" rel="noopener" aria-label="FrameGen on Instagram"><i class="fa-brands fa-instagram"></i></a><a href="https://www.tiktok.com/@framegenofficial" target="_blank" rel="noopener" aria-label="FrameGen on TikTok"><i class="fa-brands fa-tiktok"></i></a><a href="https://youtube.com/@framegenmc" target="_blank" rel="noopener" aria-label="FrameGen on YouTube"><i class="fa-brands fa-youtube"></i></a><a data-link="discord" href="#" target="_blank" rel="noopener" aria-label="FrameGen on Discord"><i class="fa-brands fa-discord"></i></a></div>© <span id="yr"></span> FrameGen · play.framegen.fun · Not affiliated with Mojang or Microsoft</footer>
 <div class="toast" id="toast"></div>
 <button class="cartfab" id="cartFab" aria-label="Open cart"><i class="fa-solid fa-cart-shopping"></i><span id="cartCount" hidden>0</span></button>
 <div class="drawer" id="drawer" aria-hidden="true"><div class="dback" data-close></div><aside class="dpanel" role="dialog" aria-label="Your cart"><div class="dhead"><h2><i class="fa-solid fa-cart-shopping"></i>Your cart</h2><button class="dx" data-close aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button></div><div id="dbody"></div><div class="dfoot" id="dfoot" hidden><button class="btn" id="goCheckout"><i class="fa-solid fa-lock"></i>Checkout</button><button class="linkbtn" id="emptyCart">Empty cart</button></div></aside></div>
@@ -292,7 +292,7 @@ const STAFF=[ // name, role label, style class, icon, blurb
   ["BenjaIsMyDad","Helper","help","life-ring","Here to help new players."],
   ["ricoism","Helper","help","life-ring","Here to help new players."],
   ["Lynqxzz_","Helper","help","life-ring","Here to help new players."],
-  ["nextclown_pierce","Helper","help","life-ring","Here to help new players."],
+  ["NextClown_Pierce","Helper","help","life-ring","Here to help new players."],
   ["Quintessent","Helper","help","life-ring","Here to help new players."],
   [null,"Moderator"],[null,"Helper"]
 ];
