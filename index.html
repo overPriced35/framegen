@@ -294,6 +294,7 @@ const STAFF=[ // name, role label, style class, icon, blurb
   ["Lynqxzz_","Helper","help","life-ring","Here to help new players."],
   ["NextClown_Pierce","Helper","help","life-ring","Here to help new players."],
   ["Quintessent","Helper","help","life-ring","Here to help new players."],
+  /* Not hiring right now: add [null,"Moderator"],[null,"Helper"] back below and set SHOW_OPEN=true */
   [null,"Moderator"],[null,"Helper"]
 ];
 /* ================================ */
@@ -301,7 +302,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $("#ipText").textContent=CONFIG.serverIp;
 $$("[data-link=discord]").forEach(a=>a.href=CONFIG.discordUrl);
 $("#yr").textContent=new Date().getFullYear();
-$("#staff").innerHTML=STAFF.map(([n,r,c,i,b])=>n
+const SHOW_OPEN=false;
+$("#staff").innerHTML=STAFF.filter(x=>x[0]||SHOW_OPEN).map(([n,r,c,i,b])=>n
  ?`<div class="panel person rv"><img src="https://mc-heads.net/avatar/${n}/96" alt="${n}" loading="lazy" onerror="this.src='icon.webp'"><div><span class="role ${c}"><i class="fa-solid fa-${i}"></i>${r}</span></div><h3>${n}</h3><p>${b}</p></div>`
  :`<div class="panel person open rv"><img src="icon.webp" alt=""><div><span class="role"><i class="fa-solid fa-plus"></i>${r}</span></div><h3>Position open</h3><p>We’re looking for more staff. Ask on Discord.</p></div>`).join("");
 
