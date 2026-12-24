@@ -288,6 +288,7 @@ const STAFF=[ // name, role label, style class, icon, blurb
   ["M00Nizer","Moderator","mod","gavel","Keeps chat and gameplay fair."],
   ["qvFoxy","Moderator","mod","gavel","Keeps chat and gameplay fair."],
   ["huba129","Helper","help","life-ring","Here to help new players."],
+  ["Hudcylel","Helper","help","life-ring","Here to help new players."],
   ["DeadGearx","Helper","help","life-ring","Here to help new players."],
   ["BenjaIsMyDad","Helper","help","life-ring","Here to help new players."],
   ["ricoism","Helper","help","life-ring","Here to help new players."],
@@ -302,8 +303,8 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 $("#ipText").textContent=CONFIG.serverIp;
 $$("[data-link=discord]").forEach(a=>a.href=CONFIG.discordUrl);
 $("#yr").textContent=new Date().getFullYear();
-const SHOW_OPEN=false;
-$("#staff").innerHTML=STAFF.filter(x=>x[0]||SHOW_OPEN).map(([n,r,c,i,b])=>n
+const SHOW_OPEN=false,RANKS={own:0,adm:1,mod:2,help:3},RANK=x=>x[0]?RANKS[x[2]]??9:10;
+$("#staff").innerHTML=STAFF.filter(x=>x[0]||SHOW_OPEN).sort((a,b)=>RANK(a)-RANK(b)||(RANK(a)===0?0:(a[0]||"~").localeCompare(b[0]||"~",undefined,{sensitivity:"base"}))).map(([n,r,c,i,b])=>n
  ?`<div class="panel person rv"><img src="https://mc-heads.net/avatar/${n}/96" alt="${n}" loading="lazy" onerror="this.src='icon.webp'"><div><span class="role ${c}"><i class="fa-solid fa-${i}"></i>${r}</span></div><h3>${n}</h3><p>${b}</p></div>`
  :`<div class="panel person open rv"><img src="icon.webp" alt=""><div><span class="role"><i class="fa-solid fa-plus"></i>${r}</span></div><h3>Position open</h3><p>We’re looking for more staff. Ask on Discord.</p></div>`).join("");
 
